@@ -11,7 +11,8 @@ WORKDIR /app
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 
-RUN corepack enable && corepack prepare pnpm@10.24.0 --activate
+ARG NODE_USE_ENV_PROXY
+RUN corepack enable && corepack prepare pnpm@11.9.0 --activate
 
 # Copy workspace config + lockfile + package.jsons for install
 COPY pnpm-lock.yaml .npmrc pnpm-workspace.yaml package.json ./
@@ -44,7 +45,6 @@ ENV NEXT_PUBLIC_APP_ENV=production
 
 ARG NEXT_PUBLIC_COMMIT
 ENV NEXT_PUBLIC_COMMIT=$NEXT_PUBLIC_COMMIT
-ARG NODE_USE_ENV_PROXY
 
 # Copy frontend source and build with Next.js cache persisted across builds
 COPY packages/code-du-travail-frontend ./packages/code-du-travail-frontend/

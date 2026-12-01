@@ -74,7 +74,16 @@ variables:
   # Proxy sortant du PIC, défini une fois : repris par les jobs `.node` (env du job) et par
   # le job `build` (build-args). Noms dédiés : sans effet tant qu'un job ne les reprend pas.
   PIC_PROXY: "http://proxyweb.intranet.social.gouv.fr:8002"
-  PIC_NO_PROXY: "pic.sg.social.gouv.fr,localhost,127.0.0.1"
+  PIC_NO_PROXY: "pic.sg.social.gouv.fr,pic-registry.sg.social.gouv.fr,s3-api-mcas-du.tech.intranet.social.gouv.fr,localhost,127.0.0.1"
+
+default:
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - runner_external_dependency_failure
+      - runner_interrupted
+      - scheduler_failure
 
 stages:
   - build
