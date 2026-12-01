@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.256.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.255.0...v4.256.0) (2026-12-01)
+
+### Features
+
+* **contact:** amélioration du parcours SRDT avec la prise de RDV ([fc22804](https://github.com/SocialGouv/code-du-travail-numerique/commit/fc22804a7e8f198ad32358a9a6a10324306a34a4))
+
+
 # [4.255.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.254.0...v4.255.0) (2026-11-26)
 
 **Note:** Version bump only for package @socialgouv/cdtn-stats
