@@ -2,6 +2,30 @@
 # Version épinglée, alignée sur .node-version (correctifs de sécurité Node.js)
 ARG NODE_VERSION=24.22.1-alpine
 
+# Manifests stage: seeds the install layer with version-blanked manifests, so a
+# release bump does not invalidate it. See scripts/docker-prepare-manifests.js.
+FROM node:$NODE_VERSION AS manifests
+
+WORKDIR /manifests
+
+COPY pnpm-lock.yaml .npmrc pnpm-workspace.yaml package.json ./
+# The `pnpm-workspace.yaml` globs, copied wholesale then pruned to manifests:
+# a new workspace member arrives on its own instead of silently missing here.
+COPY packages/ ./packages/
+
+COPY scripts/docker-prepare-manifests.js ./
+# Anchored on both sides so nothing below depth 2 and nothing loose at depth 1
+# reaches the output; what remains sits where a workspace glob selects, and the
+# script refuses any manifest the lockfile does not declare. Modes are set
+# explicitly rather than with `u=rwX`, whose X keeps an already-executable file
+# executable — mode is part of the cache key downstream.
+RUN find ./packages -mindepth 2 -maxdepth 2 ! -name package.json -exec rm -rf {} + \
+  && find ./packages -mindepth 1 -maxdepth 1 ! -type d -exec rm -rf {} + \
+  && find ./packages -mindepth 1 -maxdepth 1 -type d -empty -delete \
+  && find . -type d -exec chmod 0755 {} + && find . -type f -exec chmod 0644 {} + \
+  && node docker-prepare-manifests.js && rm docker-prepare-manifests.js
+
+
 # Builder stage: install dependencies and build
 FROM node:$NODE_VERSION AS builder
 
@@ -14,11 +38,8 @@ ENV PATH=$PNPM_HOME:$PATH
 ARG NODE_USE_ENV_PROXY
 RUN corepack enable && corepack prepare pnpm@11.9.0 --activate
 
-# Copy workspace config + lockfile + package.jsons for install
-COPY pnpm-lock.yaml .npmrc pnpm-workspace.yaml package.json ./
-COPY packages/code-du-travail-utils/package.json ./packages/code-du-travail-utils/
-COPY packages/code-du-travail-modeles/package.json ./packages/code-du-travail-modeles/
-COPY packages/code-du-travail-frontend/package.json ./packages/code-du-travail-frontend/
+# Workspace config + lockfile + version-normalized package.jsons for install
+COPY --from=manifests /manifests/ ./
 
 ENV HUSKY=0
 

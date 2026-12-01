@@ -260,6 +260,7 @@ build:
     # Secret BuildKit (jamais dans un layer) : valeur lue dans la variable CI/CD homonyme
     # (masquée), montée par le Dockerfile via `--mount=type=secret,id=SENTRY_AUTH_TOKEN`.
     BUILD_SECRETS: "SENTRY_AUTH_TOKEN"
+    BUILD_CACHE_REGISTRY: "true"
   rules: *build-rules
 
 # ---------------------------------------------------------------------------
