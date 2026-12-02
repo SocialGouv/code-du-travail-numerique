@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.257.0](https://pic.sg.social.gouv.fr/socialgouv/produits-dnum/citoyens/cdtn/code-du-travail-numerique/compare/v4.256.0...v4.257.0) (2026-12-02)
+
+### Features
+
+* **nps:** show the NPS widget only when enabled from the admin ([c0ad014](https://pic.sg.social.gouv.fr/socialgouv/produits-dnum/citoyens/cdtn/code-du-travail-numerique/commits/c0ad01408cacf29f1d16b1393848cb40b5469164))
+
+
 # [4.256.0](https://pic.sg.social.gouv.fr/socialgouv/produits-dnum/citoyens/cdtn/code-du-travail-numerique/compare/v4.255.0...v4.256.0) (2026-12-01)
 
 ### Features

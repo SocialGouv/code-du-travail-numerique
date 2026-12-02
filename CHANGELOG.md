@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.257.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.256.0...v4.257.0) (2026-12-02)
+
+### Bug Fixes
+
+* **build:** corepack par le proxy, cache GitLab joignable et relances sur panne de runner ([78e5258](https://github.com/SocialGouv/code-du-travail-numerique/commit/78e5258e995d1929fef30c72ff93fab8648a89f9))
+* mise à jour de la liste des events ([dc233d3](https://github.com/SocialGouv/code-du-travail-numerique/commit/dc233d3be32575ecbe6fa3c4e4ecc0873d003677))
+
+### Features
+
+* **nps:** show the NPS widget only when enabled from the admin ([c0ad014](https://github.com/SocialGouv/code-du-travail-numerique/commit/c0ad01408cacf29f1d16b1393848cb40b5469164))
+
+
 # [4.256.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.255.0...v4.256.0) (2026-12-01)
 
 ### Features

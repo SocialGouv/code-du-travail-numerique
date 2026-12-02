@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.257.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.256.0...v4.257.0) (2026-12-02)
+
+**Note:** Version bump only for package @socialgouv/cdtn-utils
+
+
+
+
+
 # [4.256.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.255.0...v4.256.0) (2026-12-01)
 
 **Note:** Version bump only for package @socialgouv/cdtn-utils

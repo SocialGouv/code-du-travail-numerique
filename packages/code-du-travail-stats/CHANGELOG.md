@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.257.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.256.0...v4.257.0) (2026-12-02)
+
+### Bug Fixes
+
+* mise à jour de la liste des events ([dc233d3](https://github.com/SocialGouv/code-du-travail-numerique/commit/dc233d3be32575ecbe6fa3c4e4ecc0873d003677))
+
+
 # [4.256.0](https://github.com/SocialGouv/code-du-travail-numerique/compare/v4.255.0...v4.256.0) (2026-12-01)
 
 ### Features
