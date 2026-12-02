@@ -75,6 +75,9 @@ variables:
   # le job `build` (build-args). Noms dédiés : sans effet tant qu'un job ne les reprend pas.
   PIC_PROXY: "http://proxyweb.intranet.social.gouv.fr:8002"
   PIC_NO_PROXY: "pic.sg.social.gouv.fr,pic-registry.sg.social.gouv.fr,s3-api-mcas-du.tech.intranet.social.gouv.fr,localhost,127.0.0.1"
+  GET_SOURCES_ATTEMPTS: "3"
+  RESTORE_CACHE_ATTEMPTS: "3"
+  ARTIFACT_DOWNLOAD_ATTEMPTS: "3"
 
 default:
   retry:
