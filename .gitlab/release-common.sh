@@ -57,3 +57,27 @@ install_deps() {
   npm install -g pnpm@11.9.0
   pnpm install --frozen-lockfile
 }
+
+# Poste les notes de release sur Mattermost : notify_mattermost TAG NOTES
+# Facultative et non bloquante : la release GitLab existe déjà quand on l'appelle, donc un
+# échec ici ne doit pas faire échouer le job (une relance s'arrêterait de toute façon sur
+# « déjà tagué » sans renvoyer la notification).
+notify_mattermost() {
+  if [ -z "${MATTERMOST_WEBHOOK_RELEASE_URL:-}" ]; then
+    echo "MATTERMOST_WEBHOOK_RELEASE_URL absent : notification Mattermost ignorée."
+    return 0
+  fi
+  TAG="$1" NOTES="$2" node -e '
+    const { TAG, NOTES, GITLAB_USER_LOGIN, CI_PROJECT_URL, CI_PIPELINE_URL } = process.env;
+    process.stdout.write(JSON.stringify({
+      channel: "s-cdtn-dev-mise-en-prod",
+      username: GITLAB_USER_LOGIN || "gitlab-ci",
+      text: `# Nouvelle release du site principal (code.travail.gouv.fr) **${TAG}** publiée.\n\n` +
+        `[Release](${CI_PROJECT_URL}/-/releases/${TAG}) · [Pipeline](${CI_PIPELINE_URL})\n\n` +
+        `${(NOTES || "").trim()}\n`,
+    }));
+  ' | curl --fail-with-body -sS -X POST -H "Content-Type: application/json" \
+    --data-binary @- "$MATTERMOST_WEBHOOK_RELEASE_URL" >/dev/null \
+    && echo "Notes de release envoyées sur Mattermost." \
+    || echo "Échec de la notification Mattermost (ignoré)." >&2
+}

@@ -301,7 +301,7 @@ deploy-prod:
 #      sur release/vX.Y.Z, MR ouverte (ou mise à jour) vers main.
 #   2. `publish-release` (auto sur main, au merge de la MR) : si lerna.json porte une version
 #      non taguée, lerna publish from-package (npm : @socialgouv/modeles-social,
-#      @socialgouv/cdtn-utils), puis tag vX.Y.Z + release GitLab. Le tag déclenche le
+#      @socialgouv/cdtn-utils), puis tag vX.Y.Z + release GitLab + notes sur Mattermost. Le tag déclenche le
 #      pipeline de prod (build + deploy-prod manuel).
 # release/* ne déclenche aucun job (hors .build-rules).
 # Variables CI/CD requises (masquées) :
@@ -309,6 +309,8 @@ deploy-prod:
 #   - NPM_TOKEN (facultatif) : token npm avec droit de publication sur le scope @socialgouv
 #     (le trusted publishing OIDC npm ne supporte pas les GitLab auto-hébergés). Absent : tag
 #     et release GitLab créés, libs non publiées.
+#   - MATTERMOST_WEBHOOK_RELEASE_URL (facultatif, masquée) : webhook Mattermost ; publish-release
+#     y poste les notes de release (canal s-cdtn-dev-mise-en-prod). Absente : pas de notification.
 # ---------------------------------------------------------------------------
 .release-job:
   stage: release

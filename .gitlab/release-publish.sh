@@ -34,7 +34,10 @@ else
   echo "NPM_TOKEN absent : publication npm des libs ignorée."
 fi
 
-NOTES="$(changelog_section "$VERSION" | json_string)"
+CHANGELOG="$(changelog_section "$VERSION")"
+NOTES="$(printf '%s' "$CHANGELOG" | json_string)"
 gitlab_api POST "/releases" \
   "{\"tag_name\":\"${TAG}\",\"ref\":\"${CI_COMMIT_SHA}\",\"name\":\"${TAG}\",\"description\":${NOTES}}" >/dev/null
 echo "Release ${TAG} créée sur ${CI_COMMIT_SHA}."
+
+notify_mattermost "$TAG" "$CHANGELOG"
