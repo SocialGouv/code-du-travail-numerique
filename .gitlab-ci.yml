@@ -24,10 +24,11 @@ include:
     inputs:
       job_name: deploy-dev
       stage: deploy
+      # Branches de MR seulement (cf. .build-rules) ; le trigger est surchargé en manuel plus bas.
       rules:
         - if: $SCHEDULED_JOB
           when: never
-        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+        - if: $CI_COMMIT_BRANCH =~ /^(feat|fix|chore|migration)\//
       gitops_project: socialgouv/produits-dnum/citoyens/cdtn/cdtn-gitops
       app_name: cdtn
       deploy_action: dev
@@ -36,10 +37,11 @@ include:
     inputs:
       job_name: deploy-test
       stage: deploy
+      # Branches de MR seulement (cf. .build-rules) ; le trigger est surchargé en manuel plus bas.
       rules:
         - if: $SCHEDULED_JOB
           when: never
-        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+        - if: $CI_COMMIT_BRANCH =~ /^(feat|fix|chore|migration)\//
       gitops_project: socialgouv/produits-dnum/citoyens/cdtn/cdtn-gitops
       app_name: cdtn
       deploy_action: test
@@ -267,16 +269,30 @@ build:
   rules: *build-rules
 
 # ---------------------------------------------------------------------------
-# DEPLOY : déclenche cdtn-gitops (CI_JOB_TOKEN + allowlist inbound). Bump de la
-# dépendance `code-du-travail-numerique` du wrapper apps/cdtn-dev sur la branche par défaut.
+# DEPLOY : déclenche cdtn-gitops (CI_JOB_TOKEN + allowlist inbound).
+#   - preprod : automatique sur la branche par défaut ;
+#   - dev, test : manuels sur les branches de MR (feat|fix|chore|migration/*). Le
+#     prepare-deploy-* (création idempotente de la branche pending du gitops) reste
+#     automatique, seul le trigger attend le clic ;
+#   - prod : manuel sur un tag vX.Y.Z.
 # ---------------------------------------------------------------------------
+.deploy-on-demand-rules: &deploy-on-demand-rules
+  - if: $SCHEDULED_JOB
+    when: never
+  # allow_failure : un déploiement non lancé ne bloque pas le pipeline (ni la MR).
+  - if: $CI_COMMIT_BRANCH =~ /^(feat|fix|chore|migration)\//
+    when: manual
+    allow_failure: true
+
 deploy-dev:
   needs: ["build", "prepare-deploy-dev"]
+  rules: *deploy-on-demand-rules
   environment:
     name: dev
 
 deploy-test:
   needs: ["build", "prepare-deploy-test"]
+  rules: *deploy-on-demand-rules
   environment:
     name: test
 
