@@ -72,6 +72,14 @@ exports[`<MentionsLegales /> should match snapshot 1`] = `
           </strong>
         </p>
       </div>
+      <h2
+        id="propriete-intellectuelle"
+      >
+        Droits de propriété intellectuelle et licence ouverte
+      </h2>
+      <p>
+        Les images qui contiennent la mention « Source » dans les rubriques « Actualités » sont soumises à des droits de propriété intellectuelle. Elles ne sont pas couvertes par la Licence ouverte et ne peuvent pas être réutilisées sans l'accord du détenteur des droits, contrairement aux images qui ne contiennent pas de source.
+      </p>
       <h2>
         Traitement des données personnelles
       </h2>

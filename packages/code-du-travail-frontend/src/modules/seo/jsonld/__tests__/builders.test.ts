@@ -195,6 +195,9 @@ describe("jsonld builders", () => {
         url: "http://api.url/images/actu.webp",
         width: 1600,
         height: 900,
+        license: "http://api.url/mentions-legales#propriete-intellectuelle",
+        acquireLicensePage:
+          "http://api.url/mentions-legales#propriete-intellectuelle",
       },
     ]);
   });
@@ -212,6 +215,9 @@ describe("jsonld builders", () => {
         creator: { "@type": "Person", name: "@pvproductions" },
         creditText: "@pvproductions",
         copyrightNotice: "@pvproductions",
+        license: "http://api.url/mentions-legales#propriete-intellectuelle",
+        acquireLicensePage:
+          "http://api.url/mentions-legales#propriete-intellectuelle",
       },
     ]);
   });
@@ -253,7 +259,13 @@ describe("jsonld builders", () => {
       image: { url: "/images/actu.webp" },
     });
     expect(jsonld.image).toEqual([
-      { "@type": "ImageObject", url: "http://api.url/images/actu.webp" },
+      {
+        "@type": "ImageObject",
+        url: "http://api.url/images/actu.webp",
+        license: "http://api.url/mentions-legales#propriete-intellectuelle",
+        acquireLicensePage:
+          "http://api.url/mentions-legales#propriete-intellectuelle",
+      },
     ]);
   });
 

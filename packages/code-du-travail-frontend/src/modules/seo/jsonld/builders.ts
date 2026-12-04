@@ -236,6 +236,10 @@ export type NewsArticleImage = {
 
 const URL_PATTERN = /^https?:\/\//;
 
+// Page describing the rights on news images (Google "Image metadata":
+// `license` and `acquireLicensePage`), emitted on every news image.
+export const IMAGE_LICENSE_PATH = "/mentions-legales#propriete-intellectuelle";
+
 // Image credit metadata (Google "Image metadata"): the credit shown under the
 // image becomes `creator`, `creditText` and `copyrightNotice` (omitted when the
 // admin gives no author).
@@ -300,6 +304,8 @@ export function buildNewsArticleJsonLd({
                 ? { width: image.width, height: image.height }
                 : {}),
               ...buildImageCredit(image),
+              license: toAbsoluteUrl(IMAGE_LICENSE_PATH),
+              acquireLicensePage: toAbsoluteUrl(IMAGE_LICENSE_PATH),
             },
           ],
         }

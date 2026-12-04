@@ -52,6 +52,17 @@ export const MentionsLegales = () => (
       </p>
     </div>
 
+    <h2 id="propriete-intellectuelle">
+      Droits de propriété intellectuelle et licence ouverte
+    </h2>
+    <p>
+      Les images qui contiennent la mention «&nbsp;Source&nbsp;» dans les
+      rubriques «&nbsp;Actualités&nbsp;» sont soumises à des droits de propriété
+      intellectuelle. Elles ne sont pas couvertes par la Licence ouverte et ne
+      peuvent pas être réutilisées sans l&apos;accord du détenteur des droits,
+      contrairement aux images qui ne contiennent pas de source.
+    </p>
+
     <h2>Traitement des données personnelles</h2>
     <p>
       Les informations relatives au traitement des données à caractère personnel
