@@ -110,6 +110,7 @@ Détails : [`BEST_PRACTICE.md`](./BEST_PRACTICE.md) et, pour les modèles, [`pac
 - Messages de commit **et** titres de PR en français, au format Conventional Commits `type(scope): description`. Le titre de PR est vérifié par `.github/workflows/lint-pr.yml` (`amannn/action-semantic-pull-request`). Exemples réels :
   - `fix(breadcrumb): navigation client-side au lieu de recharger la page (#7605)`
   - `feat(recherche): ajoute les actualités au moteur de recherche avec un label « ACTUALITÉ » (#7590)`
+- Toute MR ouverte sur la PIC (GitLab, remote `origin`) est créée **en draft** : `glab mr create --draft` (ou titre préfixé par `Draft:`). Ne la sortir du draft que sur demande.
 - Remplir en français le template `.github/pull_request_template.md` (Contexte, Changements, Vérifications et, si une URL change, la checklist SEO).
 - Le hook husky `pre-commit` lance `pnpm precommit` (lint-staged de chaque package : ESLint `--fix`, Prettier ; pour le frontend aussi `tsc --noEmit` et les tests jest liés). Ne pas le contourner.
 - Ne jamais modifier à la main les `CHANGELOG.md` ni les versions (`lerna.json`, `package.json`). Le workflow `release.yml` les génère avec `lerna version --conventional-commits` et crée le commit `chore(release): version x.y.z`.
